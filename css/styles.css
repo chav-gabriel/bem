@@ -1,0 +1,86 @@
+/* ========================================= */
+/* Bloque Principal (BEM: .layout) */
+/* ========================================= */
+
+.layout {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    margin: 0;
+    min-height: 100vh;
+    display: grid; /* El contenedor es el elemento que usa display: grid */
+    gap: 10px;
+}
+
+/* Estilos de los Elementos (BEM: .layout__elemento) */
+.layout_header, .layoutnav, .layoutmain, .layoutaside, .layout_footer {
+    padding: 20px;
+    border-radius: 8px;
+}
+
+/* Colores y Áreas de Grid */
+.layout__header { 
+    background-color: #ff6347; 
+    grid-area: header; /* Asignación del área de grid */
+}
+.layout__nav { 
+    background-color: #4682b4; 
+    grid-area: nav; 
+}
+.layout__main { 
+    background-color: #3cb371; 
+    grid-area: main; 
+}
+.layout__aside { 
+    background-color: #ffd700; 
+    grid-area: aside; 
+}
+.layout__footer { 
+    background-color: #6a5acd; 
+    grid-area: footer; 
+}
+
+
+/* --- Diseño Móvil (Mobile First) --- */
+/* Este es el diseño base (1 columna) */
+.layout {
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "aside"
+        "footer";
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+}
+
+
+/* --- Diseño Tablet (min-width: 768px) --- */
+/* (2 columnas) */
+@media (min-width: 768px) {
+    .layout {
+        grid-template-areas:
+            "header header"
+            "nav main"
+            "aside main"
+            "footer footer";
+        grid-template-columns: 1fr 2fr;
+        grid-template-rows: auto 1fr 1fr auto;
+    }
+}
+
+
+/* --- Diseño Escritorio (min-width: 1200px) --- */
+/* (3 columnas) */
+@media (min-width: 1200px) {
+    .layout {
+        grid-template-areas:
+            "header header header"
+            "nav main aside"
+            "nav main aside"
+            "nav main aside"
+            "footer footer footer";
+        grid-template-columns: 1fr 2fr 1fr;
+        grid-template-rows: auto 1fr 1fr 1fr auto;
+    }
+}
